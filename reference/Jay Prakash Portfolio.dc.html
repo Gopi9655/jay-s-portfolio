@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #FAF9F6; color: #1C1A2E; font-family: 'DM Sans', 'Helvetica Neue', sans-serif; -webkit-font-smoothing: antialiased; }
+    * { box-sizing: border-box; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #6D4BFF; outline-offset: 3px; border-radius: 6px; }
+    image-slot { display: block; width: 100%; height: 100%; }
+    @keyframes heroSpin { from { transform: rotateY(0deg); } to { transform: rotateY(360deg); } }
+    @keyframes headsetSway { 0%, 100% { transform: rotateY(-7deg) rotateX(2deg) translateY(0px); } 50% { transform: rotateY(7deg) rotateX(-2deg) translateY(-10px); } }
+    @keyframes beamPulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+    @keyframes panelDrift1 { 0%, 100% { transform: translate3d(-108px, -66px, 90px) rotateY(-8deg); } 50% { transform: translate3d(-78px, -88px, 116px) rotateY(4deg); } }
+    @keyframes panelDrift2 { 0%, 100% { transform: translate3d(112px, -80px, 40px) rotateY(10deg); } 50% { transform: translate3d(90px, -104px, 66px) rotateY(-5deg); } }
+    @keyframes panelDrift3 { 0%, 100% { transform: translate3d(78px, 78px, 66px) rotateY(-6deg); } 50% { transform: translate3d(102px, 58px, 92px) rotateY(8deg); } }
+    @keyframes floatY { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-16px); } }
+    @keyframes floatY2 { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+    @keyframes blobDrift { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(40px, -30px) scale(1.08); } 66% { transform: translate(-30px, 24px) scale(0.95); } }
+    @keyframes blobDrift2 { 0%, 100% { transform: translate(0, 0) scale(1); } 40% { transform: translate(-46px, 30px) scale(1.06); } 75% { transform: translate(28px, -22px) scale(0.96); } }
+    @keyframes pulseDot { 0%, 100% { opacity: 0.9; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.7); } }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { animation-duration: 0.001s !important; animation-iteration-count: 1 !important; transition-duration: 0.001s !important; }
+    }
+  </style>
+</helmet>
+
+<!-- ambient gradient mesh, fixed behind everything -->
+<div aria-hidden="true" style="position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;">
+  <div style="position: absolute; top: -12%; left: -8%; width: 55vw; height: 55vw; border-radius: 50%; background: radial-gradient(circle at 40% 40%, rgba(109,75,255,0.16), rgba(109,75,255,0) 70%); filter: blur(60px); animation: blobDrift 26s ease-in-out infinite;"></div>
+  <div style="position: absolute; top: 18%; right: -14%; width: 48vw; height: 48vw; border-radius: 50%; background: radial-gradient(circle at 60% 40%, rgba(255,122,92,0.14), rgba(255,122,92,0) 70%); filter: blur(60px); animation: blobDrift2 30s ease-in-out infinite;"></div>
+  <div style="position: absolute; bottom: -18%; left: 22%; width: 50vw; height: 50vw; border-radius: 50%; background: radial-gradient(circle at 50% 50%, rgba(78,205,196,0.14), rgba(78,205,196,0) 70%); filter: blur(60px); animation: blobDrift 34s ease-in-out infinite reverse;"></div>
+</div>
+
+<!-- NAVBAR -->
+<header data-screen-label="Navbar" style="position: fixed; top: 18px; left: 0; right: 0; z-index: 50; display: flex; justify-content: center; padding: 0 16px;">
+  <nav aria-label="Main" style="display: flex; align-items: center; gap: 22px; padding: 10px 12px 10px 22px; border-radius: 999px; background: rgba(255,255,255,0.62); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.8); box-shadow: 0 12px 40px -18px rgba(28,26,46,0.22); max-width: 920px; width: 100%; justify-content: space-between;">
+    <a href="#top" style="text-decoration: none; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap;">Jay <span style="color: #6D4BFF;">Prakash</span></a>
+    <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <a href="#about" style="text-decoration: none; font-size: 15px; font-weight: 500; color: #1C1A2E; padding: 8px 12px; border-radius: 999px;" style-hover="background: rgba(109,75,255,0.09); color: #6D4BFF;">About</a>
+        <a href="#work" style="text-decoration: none; font-size: 15px; font-weight: 500; color: #1C1A2E; padding: 8px 12px; border-radius: 999px;" style-hover="background: rgba(109,75,255,0.09); color: #6D4BFF;">Work</a>
+        <a href="#media" style="text-decoration: none; font-size: 15px; font-weight: 500; color: #1C1A2E; padding: 8px 12px; border-radius: 999px;" style-hover="background: rgba(109,75,255,0.09); color: #6D4BFF;">Media</a>
+        <a href="#skills" style="text-decoration: none; font-size: 15px; font-weight: 500; color: #1C1A2E; padding: 8px 12px; border-radius: 999px;" style-hover="background: rgba(109,75,255,0.09); color: #6D4BFF;">Skills</a>
+        <a href="#contact" style="text-decoration: none; font-size: 15px; font-weight: 500; color: #1C1A2E; padding: 8px 12px; border-radius: 999px;" style-hover="background: rgba(109,75,255,0.09); color: #6D4BFF;">Contact</a>
+      </div>
+      <a href="cv.pdf" download="Jay-Prakash-Chakara-CV.pdf" title="Add cv.pdf to the project to activate this download" data-magnet="1" style="text-decoration: none; background: #6D4BFF; color: #ffffff; font-weight: 600; font-size: 14.5px; padding: 10px 20px; border-radius: 999px; white-space: nowrap; display: inline-block; box-shadow: 0 10px 24px -10px rgba(109,75,255,0.6);">Download CV</a>
+    </sc-if>
+    <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+      <button onClick="{{ toggleMenu }}" aria-label="Open menu" aria-expanded="{{ menuOpen }}" style="background: rgba(109,75,255,0.1); border: none; border-radius: 999px; width: 42px; height: 42px; display: grid; place-items: center; gap: 0; cursor: pointer;">
+        <span aria-hidden="true" style="display: block; width: 18px; height: 2px; background: #1C1A2E; border-radius: 2px; box-shadow: 0 -5px 0 #1C1A2E, 0 5px 0 #1C1A2E;"></span>
+      </button>
+    </sc-if>
+  </nav>
+</header>
+
+<sc-if value="{{ menuOpenMobile }}" hint-placeholder-val="{{ false }}">
+  <div style="position: fixed; inset: 0; z-index: 49; background: rgba(250,249,246,0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;">
+    <a href="#about" onClick="{{ closeMenu }}" style="text-decoration: none; font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 600; padding: 10px 24px;">About</a>
+    <a href="#work" onClick="{{ closeMenu }}" style="text-decoration: none; font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 600; padding: 10px 24px;">Work</a>
+    <a href="#media" onClick="{{ closeMenu }}" style="text-decoration: none; font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 600; padding: 10px 24px;">Media</a>
+    <a href="#skills" onClick="{{ closeMenu }}" style="text-decoration: none; font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 600; padding: 10px 24px;">Skills</a>
+    <a href="#contact" onClick="{{ closeMenu }}" style="text-decoration: none; font-family: 'Sora', sans-serif; font-size: 28px; font-weight: 600; padding: 10px 24px;">Contact</a>
+    <a href="cv.pdf" download="Jay-Prakash-Chakara-CV.pdf" onClick="{{ closeMenu }}" style="text-decoration: none; margin-top: 12px; background: #6D4BFF; color: #ffffff; font-weight: 600; font-size: 16px; padding: 14px 30px; border-radius: 999px;">Download CV</a>
+  </div>
+</sc-if>
+
+<main id="top" style="position: relative; z-index: 1;">
+
+  <!-- HERO -->
+  <section data-screen-label="Hero" style="min-height: 100vh; display: flex; align-items: center; padding: 140px 24px 80px; max-width: 1240px; margin: 0 auto;">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px; width: 100%;">
+      <div style="flex: 1 1 480px; min-width: min(480px, 100%); display: flex; flex-direction: column; gap: 22px; align-items: flex-start;">
+        <span style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.7); border: 1px solid rgba(28,26,46,0.08); border-radius: 999px; padding: 7px 16px; font-size: 13.5px; font-weight: 600; letter-spacing: 0.02em;">
+          <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #4ECDC4; display: inline-block; animation: pulseDot 2.6s ease-in-out infinite;"></span>
+          Coventry, UK
+        </span>
+        <h1 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 82px); line-height: 1.02; letter-spacing: -0.03em;">Jay Prakash<br>Chakara</h1>
+        <p aria-live="polite" style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 600; font-size: clamp(19px, 2.2vw, 26px); color: #6D4BFF; min-height: 1.4em;"><span style="{{ roleStyle }}">{{ role }}</span></p>
+        <p style="margin: 0; font-size: clamp(16px, 1.6vw, 18.5px); line-height: 1.65; color: rgba(28,26,46,0.75); max-width: 56ch; text-wrap: pretty;">An emotional, human-centred XR designer-developer building immersive experiences for wellbeing, memory, and human connection — combining storytelling, world-building, and user-centred design across VR and AR.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
+          <a href="#work" data-magnet="1" style="text-decoration: none; background: #1C1A2E; color: #FAF9F6; font-weight: 600; font-size: 15.5px; padding: 14px 28px; border-radius: 999px; display: inline-block; box-shadow: 0 14px 30px -14px rgba(28,26,46,0.5);">View Work</a>
+          <a href="#media" data-magnet="1" style="text-decoration: none; background: #6D4BFF; color: #ffffff; font-weight: 600; font-size: 15.5px; padding: 14px 28px; border-radius: 999px; display: inline-block; box-shadow: 0 14px 30px -14px rgba(109,75,255,0.6);">Showreel</a>
+          <a href="cv.pdf" download="Jay-Prakash-Chakara-CV.pdf" title="Add cv.pdf to the project to activate this download" data-magnet="1" style="text-decoration: none; background: rgba(255,255,255,0.75); color: #1C1A2E; font-weight: 600; font-size: 15.5px; padding: 14px 28px; border-radius: 999px; display: inline-block; border: 1px solid rgba(28,26,46,0.12);">Download CV</a>
+          <a href="#contact" data-magnet="1" style="text-decoration: none; background: transparent; color: #1C1A2E; font-weight: 600; font-size: 15.5px; padding: 14px 28px; border-radius: 999px; display: inline-block; border: 1px solid rgba(28,26,46,0.18);">Contact</a>
+        </div>
+      </div>
+
+      <!-- Floating MR headset with orbiting glass UI panels -->
+      <div style="flex: 1 1 420px; min-width: min(420px, 100%); display: flex; justify-content: center;">
+        <div role="img" aria-label="An original, generic mixed-reality headset floating in space, with three translucent glass interface panels drifting around it in indigo, coral, and mint light" style="position: relative; width: min(480px, 78vw); aspect-ratio: 1 / 1; perspective: 1300px;">
+          <div data-hero-obj="1" style="position: absolute; inset: 0; transform-style: preserve-3d;">
+            <!-- volumetric glow from visor -->
+            <div aria-hidden="true" style="position: absolute; top: 8%; left: 10%; width: 80%; height: 68%; background: radial-gradient(ellipse 60% 50% at 50% 42%, rgba(109,75,255,0.20), rgba(109,75,255,0) 68%); filter: blur(18px); animation: beamPulse 6s ease-in-out infinite;"></div>
+
+            <!-- headset group: gentle zero-gravity sway -->
+            <div style="position: absolute; inset: 0; transform-style: preserve-3d; animation: headsetSway 9s ease-in-out infinite;">
+              <!-- brow bridge / strap, hinged flush onto the visor's top edge -->
+              <div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 158px; height: 18px; margin: -66px 0 0 -79px; border-radius: 9px; background: linear-gradient(180deg, #F4F2FA, #DAD5EC); border: 2px solid rgba(28,26,46,0.32); box-shadow: 0 8px 16px -6px rgba(28,26,46,0.25); transform: rotateX(24deg); transform-origin: 50% 100%;"></div>
+              <!-- temple arms, flush against the visor's left/right edges -->
+              <div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 30px; height: 38px; margin: -19px 0 0 -145px; border-radius: 8px 3px 3px 8px; background: linear-gradient(135deg, #EEECF6, #D9D5EC); border: 2px solid rgba(28,26,46,0.32); box-shadow: -4px 8px 16px -6px rgba(28,26,46,0.28); transform: rotateY(-22deg) translateZ(-2px); transform-origin: right center;"></div>
+              <div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 30px; height: 38px; margin: -19px 0 0 115px; border-radius: 3px 8px 8px 3px; background: linear-gradient(225deg, #EEECF6, #D9D5EC); border: 2px solid rgba(28,26,46,0.32); box-shadow: 4px 8px 16px -6px rgba(28,26,46,0.28); transform: rotateY(22deg) translateZ(-2px); transform-origin: left center;"></div>
+              <!-- visor: rounded squircle with a nose-bridge notch and a centre lens seam -->
+              <div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 230px; height: 96px; margin: -48px 0 0 -115px; border-radius: 40px 40px 56px 56px; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 60% 100%, 50% 80%, 40% 100%, 0% 100%); background: linear-gradient(150deg, #ffffff 0%, #F3F1FA 50%, #DCD7EE 100%); border: 2.5px solid rgba(28,26,46,0.34); box-shadow: -18px 14px 36px -8px rgba(109,75,255,0.4), 0 32px 54px -20px rgba(28,26,46,0.32), inset -10px -10px 18px rgba(109,75,255,0.14), inset 6px 6px 12px rgba(255,255,255,0.9);">
+                <!-- centre lens seam -->
+                <span aria-hidden="true" style="position: absolute; top: 12%; bottom: 22%; left: 50%; width: 2px; margin-left: -1px; background: rgba(28,26,46,0.22); display: block;"></span>
+                <!-- lens glow strip -->
+                <span aria-hidden="true" style="position: absolute; top: 30%; left: 8%; right: 8%; height: 26%; border-radius: 999px; background: linear-gradient(90deg, rgba(109,75,255,0.4), rgba(255,122,92,0.32) 48%, rgba(78,205,196,0.38) 100%); filter: blur(2px); display: block;"></span>
+                <!-- glass sheen -->
+                <span aria-hidden="true" style="position: absolute; top: 12%; left: 12%; width: 28%; height: 20%; border-radius: 50%; background: rgba(255,255,255,0.9); filter: blur(5px); transform: rotate(-20deg); display: block;"></span>
+              </div>
+            </div>
+
+            <!-- orbiting glass panel: indigo -->
+            <div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 100px; height: 66px; margin: -33px 0 0 -50px; transform-style: preserve-3d; animation: panelDrift1 8.5s ease-in-out infinite;">
+              <div style="width: 100%; height: 100%; border-radius: 16px; background: rgba(255,255,255,0.58); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 20px 40px -18px rgba(109,75,255,0.45), inset 0 0 22px rgba(109,75,255,0.14); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px;">
+                <span style="width: 12px; height: 12px; border-radius: 4px; background: #6D4BFF; display: block;"></span>
+                <span style="width: 70%; height: 5px; border-radius: 3px; background: rgba(28,26,46,0.14); display: block;"></span>
+                <span style="width: 46%; height: 5px; border-radius: 3px; background: rgba(28,26,46,0.1); display: block;"></span>
+              </div>
+            </div>
+            <!-- orbiting glass panel: coral -->
+            <div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 92px; height: 60px; margin: -30px 0 0 -46px; transform-style: preserve-3d; animation: panelDrift2 9.5s ease-in-out infinite;">
+              <div style="width: 100%; height: 100%; border-radius: 15px; background: rgba(255,255,255,0.58); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 20px 40px -18px rgba(255,122,92,0.42), inset 0 0 22px rgba(255,122,92,0.14); padding: 9px 11px; display: flex; flex-direction: column; gap: 6px;">
+                <span style="width: 11px; height: 11px; border-radius: 50%; background: #FF7A5C; display: block;"></span>
+                <span style="width: 60%; height: 5px; border-radius: 3px; background: rgba(28,26,46,0.14); display: block;"></span>
+                <span style="width: 40%; height: 5px; border-radius: 3px; background: rgba(28,26,46,0.1); display: block;"></span>
+              </div>
+            </div>
+            <!-- orbiting glass panel: mint -->
+            <div aria-hidden="true" style="position: absolute; top: 50%; left: 50%; width: 86px; height: 58px; margin: -29px 0 0 -43px; transform-style: preserve-3d; animation: panelDrift3 7.5s ease-in-out infinite;">
+              <div style="width: 100%; height: 100%; border-radius: 15px; background: rgba(255,255,255,0.58); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 20px 40px -18px rgba(78,205,196,0.42), inset 0 0 22px rgba(78,205,196,0.15); padding: 9px 11px; display: flex; flex-direction: column; gap: 6px;">
+                <span style="width: 20px; height: 8px; border-radius: 4px; background: #4ECDC4; display: block;"></span>
+                <span style="width: 55%; height: 5px; border-radius: 3px; background: rgba(28,26,46,0.14); display: block;"></span>
+              </div>
+            </div>
+          </div>
+          <!-- floating particles -->
+          <sc-if value="{{ showParticles }}" hint-placeholder-val="{{ true }}">
+            <span aria-hidden="true" data-drift="0.10" style="position: absolute; top: 6%; left: 10%; width: 10px; height: 10px; border-radius: 50%; background: rgba(109,75,255,0.5); animation: floatY 6s ease-in-out infinite;"></span>
+            <span aria-hidden="true" data-drift="0.16" style="position: absolute; top: 18%; right: 4%; width: 7px; height: 7px; border-radius: 50%; background: rgba(255,122,92,0.6); animation: floatY2 5s ease-in-out infinite 0.8s;"></span>
+            <span aria-hidden="true" data-drift="0.07" style="position: absolute; bottom: 12%; left: 2%; width: 8px; height: 8px; border-radius: 50%; background: rgba(78,205,196,0.65); animation: floatY 7.5s ease-in-out infinite 0.4s;"></span>
+            <span aria-hidden="true" data-drift="0.13" style="position: absolute; bottom: 4%; right: 16%; width: 12px; height: 12px; border-radius: 3px; border: 2px solid rgba(109,75,255,0.4); transform: rotate(24deg); animation: floatY2 6.5s ease-in-out infinite 1.2s; background: transparent; display: block;"></span>
+            <span aria-hidden="true" data-drift="0.20" style="position: absolute; top: 44%; left: -4%; width: 6px; height: 6px; border-radius: 50%; background: rgba(28,26,46,0.25); animation: floatY 8s ease-in-out infinite 2s;"></span>
+          </sc-if>
+          <!-- soft ground shadow -->
+          <div aria-hidden="true" style="position: absolute; left: 18%; right: 18%; bottom: -4%; height: 8%; border-radius: 50%; background: radial-gradient(ellipse at center, rgba(28,26,46,0.14), rgba(28,26,46,0) 70%); filter: blur(6px);"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" data-screen-label="About" style="scroll-margin-top: 110px; padding: 96px 24px; max-width: 1240px; margin: 0 auto;">
+    <div data-reveal="1" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 44px;">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6D4BFF;">About</span>
+      <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.02em;">Designing feeling into immersive space</h2>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch;">
+      <div data-reveal="1" data-tilt="1" style="flex: 1.4 1 460px; min-width: min(460px, 100%); background: rgba(255,255,255,0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.85); border-radius: 24px; padding: 36px; box-shadow: 0 24px 60px -30px rgba(28,26,46,0.18); display: flex; flex-direction: column; gap: 18px; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+        <p style="margin: 0; font-size: 17px; line-height: 1.7; color: rgba(28,26,46,0.8); text-wrap: pretty;">I work end-to-end across immersive VR and AR development — from concept, environment design, and world-building through to implementation and optimisation. My practice blends storytelling with user-centred design, with a growing focus on emotional and healthcare XR: experiences that support wellbeing, memory, and human connection.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+          <span style="background: rgba(109,75,255,0.1); color: #4A2FD1; font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 999px;">Creativity</span>
+          <span style="background: rgba(255,122,92,0.13); color: #C2492C; font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 999px;">Collaboration</span>
+          <span style="background: rgba(78,205,196,0.16); color: #157A72; font-weight: 600; font-size: 14px; padding: 8px 16px; border-radius: 999px;">Critical Thinking</span>
+        </div>
+      </div>
+      <div style="flex: 1 1 380px; min-width: min(380px, 100%); display: flex; flex-direction: column; gap: 18px;">
+        <div data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.85); border-radius: 20px; padding: 24px 28px; box-shadow: 0 18px 44px -26px rgba(28,26,46,0.18); display: flex; flex-direction: column; gap: 4px; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #6D4BFF;">2025 – 2026</span>
+          <strong style="font-family: 'Sora', sans-serif; font-size: 17.5px; font-weight: 600;">MA Virtual and Augmented Reality</strong>
+          <span style="font-size: 15px; color: rgba(28,26,46,0.65);">Coventry University, UK</span>
+        </div>
+        <div data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.85); border-radius: 20px; padding: 24px 28px; box-shadow: 0 18px 44px -26px rgba(28,26,46,0.18); display: flex; flex-direction: column; gap: 4px; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #FF7A5C;">2020 – 2024</span>
+          <strong style="font-family: 'Sora', sans-serif; font-size: 17.5px; font-weight: 600;">BTech Computer Science and Engineering</strong>
+          <span style="font-size: 15px; color: rgba(28,26,46,0.65);">GITAM University, India</span>
+        </div>
+        <div data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.85); border-radius: 20px; padding: 24px 28px; box-shadow: 0 18px 44px -26px rgba(28,26,46,0.18); display: flex; flex-direction: column; gap: 4px; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <span style="font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #2FA79E;">Professional Training</span>
+          <strong style="font-family: 'Sora', sans-serif; font-size: 17.5px; font-weight: 600;">UI/UX and AR/UX Design</strong>
+          <span style="font-size: 15px; color: rgba(28,26,46,0.65);">Designerrs Academy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="work" data-screen-label="Projects" style="scroll-margin-top: 110px; padding: 96px 24px; background: linear-gradient(180deg, rgba(240,238,247,0) 0%, rgba(240,238,247,0.85) 12%, rgba(240,238,247,0.85) 88%, rgba(240,238,247,0) 100%);">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px;">
+      <div data-reveal="1" style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6D4BFF;">Selected Work</span>
+        <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.02em;">Five worlds, built end to end</h2>
+      </div>
+
+      <!-- Project 1 · featured -->
+      <article data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.66); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.9); border-radius: 28px; box-shadow: 0 30px 70px -34px rgba(28,26,46,0.22); overflow: hidden; display: flex; flex-wrap: wrap; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+        <div style="flex: 1.2 1 460px; min-width: min(460px, 100%); padding: 20px; display: flex;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-last-signal" shape="rounded" radius="18" placeholder="Add Last Signal key art / gameplay still" hint-size="100%,340px" style="width: 100%; height: 340px; display: block;"></x-import>
+        </div>
+        <div style="flex: 1 1 380px; min-width: min(380px, 100%); padding: 36px; display: flex; flex-direction: column; gap: 16px; justify-content: center;">
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 14px; color: rgba(28,26,46,0.4);">01</span>
+            <span style="background: rgba(109,75,255,0.1); color: #4A2FD1; font-weight: 600; font-size: 13px; padding: 6px 14px; border-radius: 999px;">Solo Developer</span>
+            <span style="background: rgba(28,26,46,0.06); color: rgba(28,26,46,0.7); font-weight: 600; font-size: 13px; padding: 6px 14px; border-radius: 999px;">VR</span>
+          </div>
+          <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); letter-spacing: -0.02em;">Last Signal</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: rgba(28,26,46,0.75); text-wrap: pretty;">Story-driven VR experience following a survivor's fight against an alien threat. Managed the full lifecycle from concept and environment design to implementation, with VFX and Vicon motion capture for immersion and realistic character interaction.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; color: rgba(28,26,46,0.75);">Unity (URP/HDRP)</span>
+            <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; color: rgba(28,26,46,0.75);">C#</span>
+            <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; color: rgba(28,26,46,0.75);">Blender</span>
+            <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; color: rgba(28,26,46,0.75);">Vicon Motion Capture</span>
+            <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; color: rgba(28,26,46,0.75);">VFX</span>
+            <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; color: rgba(28,26,46,0.75);">Meta Quest</span>
+          </div>
+        </div>
+      </article>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 24px;">
+        <!-- Project 2 -->
+        <article data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.66); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.9); border-radius: 24px; box-shadow: 0 24px 60px -30px rgba(28,26,46,0.2); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <div style="padding: 16px 16px 0;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-winterland" shape="rounded" radius="14" placeholder="Add Uncanny Winterland environment shot" hint-size="100%,230px" style="width: 100%; height: 230px; display: block;"></x-import>
+          </div>
+          <div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 13px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 14px; color: rgba(28,26,46,0.4);">02</span>
+              <span style="background: rgba(109,75,255,0.1); color: #4A2FD1; font-weight: 600; font-size: 12.5px; padding: 5px 12px; border-radius: 999px;">Environment Designer &amp; AR/VR Developer</span>
+            </div>
+            <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em;">The Uncanny Winterland</h3>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: rgba(28,26,46,0.75); text-wrap: pretty;">Collaborative VR amusement-park experience built with a multidisciplinary team — environment design, world-building, and interactive implementation in Unity, optimised for Meta VR platforms.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">Unity</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">C#</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">Blender</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">Meta Quest</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 · client, coral accent -->
+        <article data-reveal="1" data-tilt="1" style="background: linear-gradient(160deg, rgba(255,240,235,0.85), rgba(255,255,255,0.66)); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1.5px solid rgba(255,122,92,0.45); border-radius: 24px; box-shadow: 0 24px 60px -28px rgba(255,122,92,0.35); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <div style="padding: 16px 16px 0;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-full-grown" shape="rounded" radius="14" placeholder="Add Full Grown AR gallery photo" hint-size="100%,230px" style="width: 100%; height: 230px; display: block;"></x-import>
+          </div>
+          <div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 13px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 14px; color: rgba(28,26,46,0.4);">03</span>
+              <span style="background: #FF7A5C; color: #ffffff; font-weight: 700; font-size: 12.5px; padding: 5px 12px; border-radius: 999px; letter-spacing: 0.03em;">Client Project</span>
+            </div>
+            <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em;">AR Storytelling Gallery: Full Grown</h3>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: rgba(28,26,46,0.75); text-wrap: pretty;">AR storytelling gallery turning the furniture-growing process into an immersive journey through interactive storytelling and virtual exhibition design.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <span style="border: 1px solid rgba(255,122,92,0.4); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: #B2432A;">AR</span>
+              <span style="border: 1px solid rgba(255,122,92,0.4); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: #B2432A;">Unity</span>
+              <span style="border: 1px solid rgba(255,122,92,0.4); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: #B2432A;">Figma</span>
+              <span style="border: 1px solid rgba(255,122,92,0.4); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: #B2432A;">Interaction Design</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.66); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.9); border-radius: 24px; box-shadow: 0 24px 60px -30px rgba(28,26,46,0.2); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <div style="padding: 16px 16px 0;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-ar-storytelling" shape="rounded" radius="14" placeholder="Add AR storytelling app screens" hint-size="100%,230px" style="width: 100%; height: 230px; display: block;"></x-import>
+          </div>
+          <div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 13px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 14px; color: rgba(28,26,46,0.4);">04</span>
+              <span style="background: rgba(78,205,196,0.16); color: #157A72; font-weight: 600; font-size: 12.5px; padding: 5px 12px; border-radius: 999px;">AR/UX Designer &amp; Developer</span>
+            </div>
+            <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em;">AR Storytelling Application</h3>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: rgba(28,26,46,0.75); text-wrap: pretty;">Educational AR storytelling app creating engaging, interactive learning experiences for children, applying UI/UX and AR/UX principles.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">AR</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">UI/UX Design</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">AR/UX Design</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">Figma</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">Unity</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.66); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.9); border-radius: 24px; box-shadow: 0 24px 60px -30px rgba(28,26,46,0.2); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <div style="padding: 16px 16px 0;">
+            <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="project-senior-cab" shape="rounded" radius="14" placeholder="Add Senior Cab Service app screens" hint-size="100%,230px" style="width: 100%; height: 230px; display: block;"></x-import>
+          </div>
+          <div style="padding: 26px 28px 30px; display: flex; flex-direction: column; gap: 13px;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+              <span style="font-family: 'Sora', sans-serif; font-weight: 700; font-size: 14px; color: rgba(28,26,46,0.4);">05</span>
+              <span style="background: rgba(109,75,255,0.1); color: #4A2FD1; font-weight: 600; font-size: 12.5px; padding: 5px 12px; border-radius: 999px;">UI/UX Designer</span>
+            </div>
+            <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em;">Senior Cab Service App</h3>
+            <p style="margin: 0; font-size: 15.5px; line-height: 1.62; color: rgba(28,26,46,0.75); text-wrap: pretty;">Accessible, simple ride-booking app for senior citizens, grounded in user-centred research with elderly users.</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">UI/UX Design</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">Figma</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">User Research</span>
+              <span style="border: 1px solid rgba(28,26,46,0.14); font-size: 12.5px; font-weight: 500; padding: 5px 11px; border-radius: 999px; color: rgba(28,26,46,0.75);">Accessibility</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEDIA GALLERY -->
+  <section id="media" data-screen-label="Media Gallery" style="scroll-margin-top: 110px; padding: 96px 24px; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px;">
+    <div data-reveal="1" style="display: flex; flex-direction: column; gap: 10px;">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6D4BFF;">Media</span>
+      <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.02em;">Showcase</h2>
+      <p style="margin: 0; font-size: 16px; color: rgba(28,26,46,0.6); max-width: 62ch;">Reserved slots — drop in photos, paste video links, and add slide images to fill this section.</p>
+    </div>
+
+    <!-- Photos -->
+    <div data-reveal="1" style="display: flex; flex-direction: column; gap: 18px;">
+      <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 20px; display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: #6D4BFF; display: inline-block;"></span>Photos</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 18px;">
+        <div data-tilt="1" style="border: 1.5px dashed rgba(109,75,255,0.45); border-radius: 20px; padding: 10px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gallery-photo-1" shape="rounded" radius="14" placeholder="Photo 1 — replace with your photo" hint-size="100%,220px" style="width: 100%; height: 220px; display: block;"></x-import>
+        </div>
+        <div data-tilt="1" style="border: 1.5px dashed rgba(109,75,255,0.45); border-radius: 20px; padding: 10px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gallery-photo-2" shape="rounded" radius="14" placeholder="Photo 2 — replace with your photo" hint-size="100%,220px" style="width: 100%; height: 220px; display: block;"></x-import>
+        </div>
+        <div data-tilt="1" style="border: 1.5px dashed rgba(109,75,255,0.45); border-radius: 20px; padding: 10px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gallery-photo-3" shape="rounded" radius="14" placeholder="Photo 3 — replace with your photo" hint-size="100%,220px" style="width: 100%; height: 220px; display: block;"></x-import>
+        </div>
+        <div data-tilt="1" style="border: 1.5px dashed rgba(109,75,255,0.45); border-radius: 20px; padding: 10px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="gallery-photo-4" shape="rounded" radius="14" placeholder="Photo 4 — replace with your photo" hint-size="100%,220px" style="width: 100%; height: 220px; display: block;"></x-import>
+        </div>
+      </div>
+    </div>
+
+    <!-- Videos -->
+    <div data-reveal="1" style="display: flex; flex-direction: column; gap: 18px;">
+      <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 20px; display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 50%; background: #FF7A5C; display: inline-block;"></span>Videos</h3>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 18px;">
+        <sc-for list="{{ videoSlots }}" as="v" hint-placeholder-count="4">
+          <div style="border: 1.5px dashed rgba(255,122,92,0.55); border-radius: 20px; padding: 10px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 8px;">
+            <sc-if value="{{ v.empty }}" hint-placeholder-val="{{ true }}">
+              <button onClick="{{ v.add }}" style="width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 14px; background: rgba(255,122,92,0.07); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-family: 'DM Sans', sans-serif;" style-hover="background: rgba(255,122,92,0.13);">
+                <span aria-hidden="true" style="width: 58px; height: 58px; border-radius: 50%; background: rgba(255,255,255,0.9); box-shadow: 0 10px 26px -12px rgba(255,122,92,0.6); display: grid; place-items: center;">
+                  <span style="width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 16px solid #FF7A5C; margin-left: 4px; display: block;"></span>
+                </span>
+                <span style="font-weight: 700; font-size: 15.5px; color: #1C1A2E;">{{ v.label }}</span>
+                <span style="font-size: 13.5px; color: rgba(28,26,46,0.55);">Replace with your video — click to paste a YouTube, Vimeo, or MP4 link</span>
+              </button>
+            </sc-if>
+            <sc-if value="{{ v.isEmbed }}" hint-placeholder-val="{{ false }}">
+              <iframe src="{{ v.src }}" title="{{ v.label }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen="allowfullscreen" style="width: 100%; aspect-ratio: 16 / 9; border: none; border-radius: 14px; background: #1C1A2E; display: block;"></iframe>
+            </sc-if>
+            <sc-if value="{{ v.isFile }}" hint-placeholder-val="{{ false }}">
+              <video src="{{ v.src }}" controls="controls" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; background: #1C1A2E; display: block; object-fit: cover;"></video>
+            </sc-if>
+            <sc-if value="{{ v.filled }}" hint-placeholder-val="{{ false }}">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 0 6px 4px;">
+                <span style="font-size: 13px; font-weight: 600; color: rgba(28,26,46,0.6);">{{ v.label }}</span>
+                <button onClick="{{ v.clear }}" style="border: 1px solid rgba(28,26,46,0.15); background: transparent; border-radius: 999px; font-size: 12.5px; font-weight: 600; padding: 5px 12px; cursor: pointer; color: rgba(28,26,46,0.65); font-family: 'DM Sans', sans-serif;">Remove</button>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <!-- Slide decks -->
+    <div data-reveal="1" style="display: flex; flex-direction: column; gap: 18px;">
+      <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 600; font-size: 20px; display: flex; align-items: center; gap: 10px;"><span aria-hidden="true" style="width: 12px; height: 9px; border-radius: 2px; background: #4ECDC4; display: inline-block;"></span>Presentation Slides</h3>
+      <div style="border: 1.5px dashed rgba(78,205,196,0.6); border-radius: 24px; padding: 22px; background: rgba(255,255,255,0.5); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 16px; max-width: 940px; margin: 0 auto; width: 100%;">
+        <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; perspective: 1400px;">
+          <sc-for list="{{ deckSlides }}" as="s" hint-placeholder-count="1">
+            <div style="{{ s.style }}">
+              <x-import component-from-global-scope="image-slot" from="./image-slot.js" id="{{ s.id }}" shape="rounded" radius="14" fit="contain" placeholder="{{ s.placeholder }}" hint-size="100%,100%" style="width: 100%; height: 100%; display: block;"></x-import>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 18px;">
+          <button onClick="{{ deckPrev }}" aria-label="Previous slide" data-magnet="1" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(28,26,46,0.14); background: rgba(255,255,255,0.85); cursor: pointer; display: grid; place-items: center; box-shadow: 0 8px 20px -10px rgba(28,26,46,0.25); font-size: 18px; color: #1C1A2E; font-family: 'DM Sans', sans-serif;">←</button>
+          <span style="font-family: 'Sora', sans-serif; font-weight: 600; font-size: 14.5px; color: rgba(28,26,46,0.65); min-width: 110px; text-align: center;">Slide {{ deckN }} of 4</span>
+          <button onClick="{{ deckNext }}" aria-label="Next slide" data-magnet="1" style="width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(28,26,46,0.14); background: rgba(255,255,255,0.85); cursor: pointer; display: grid; place-items: center; box-shadow: 0 8px 20px -10px rgba(28,26,46,0.25); font-size: 18px; color: #1C1A2E; font-family: 'DM Sans', sans-serif;">→</button>
+        </div>
+        <p style="margin: 0; text-align: center; font-size: 13px; color: rgba(28,26,46,0.5);">Replace with your slides — drop one exported slide image per frame (4 frames).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" data-screen-label="Skills" style="scroll-margin-top: 110px; padding: 96px 24px; background: linear-gradient(180deg, rgba(240,238,247,0) 0%, rgba(240,238,247,0.85) 12%, rgba(240,238,247,0.85) 88%, rgba(240,238,247,0) 100%);">
+    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px;">
+      <div data-reveal="1" style="display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6D4BFF;">Skills</span>
+        <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: clamp(30px, 3.6vw, 46px); letter-spacing: -0.02em;">Craft across the stack</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px;">
+        <div data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.62); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.9); border-top: 3px solid #6D4BFF; border-radius: 22px; padding: 30px; box-shadow: 0 22px 54px -28px rgba(28,26,46,0.2); display: flex; flex-direction: column; gap: 18px; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 19px;">Technical</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 9px;">
+            <span style="background: rgba(109,75,255,0.09); color: #3E28B0; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Unity (URP/HDRP)</span>
+            <span style="background: rgba(109,75,255,0.09); color: #3E28B0; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">C#</span>
+            <span style="background: rgba(109,75,255,0.09); color: #3E28B0; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Blender</span>
+            <span style="background: rgba(109,75,255,0.09); color: #3E28B0; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Vicon Motion Capture</span>
+            <span style="background: rgba(109,75,255,0.09); color: #3E28B0; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Meta Quest Development</span>
+            <span style="background: rgba(109,75,255,0.09); color: #3E28B0; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Figma</span>
+            <span style="background: rgba(109,75,255,0.09); color: #3E28B0; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Python</span>
+          </div>
+        </div>
+        <div data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.62); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.9); border-top: 3px solid #FF7A5C; border-radius: 22px; padding: 30px; box-shadow: 0 22px 54px -28px rgba(28,26,46,0.2); display: flex; flex-direction: column; gap: 18px; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 19px;">Design &amp; Creative</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 9px;">
+            <span style="background: rgba(255,122,92,0.11); color: #A63D24; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">UI/UX Design</span>
+            <span style="background: rgba(255,122,92,0.11); color: #A63D24; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">AR/UX Design</span>
+            <span style="background: rgba(255,122,92,0.11); color: #A63D24; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Immersive Storytelling</span>
+            <span style="background: rgba(255,122,92,0.11); color: #A63D24; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Environment Design</span>
+            <span style="background: rgba(255,122,92,0.11); color: #A63D24; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">World-Building</span>
+            <span style="background: rgba(255,122,92,0.11); color: #A63D24; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Visual Composition</span>
+          </div>
+        </div>
+        <div data-reveal="1" data-tilt="1" style="background: rgba(255,255,255,0.62); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.9); border-top: 3px solid #4ECDC4; border-radius: 22px; padding: 30px; box-shadow: 0 22px 54px -28px rgba(28,26,46,0.2); display: flex; flex-direction: column; gap: 18px; transition: transform 0.18s ease-out, box-shadow 0.35s ease;">
+          <h3 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: 19px;">Professional</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 9px;">
+            <span style="background: rgba(78,205,196,0.13); color: #0F6B64; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Project Lifecycle Management</span>
+            <span style="background: rgba(78,205,196,0.13); color: #0F6B64; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Multidisciplinary Collaboration</span>
+            <span style="background: rgba(78,205,196,0.13); color: #0F6B64; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Client-Facing Communication</span>
+            <span style="background: rgba(78,205,196,0.13); color: #0F6B64; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">User Research</span>
+            <span style="background: rgba(78,205,196,0.13); color: #0F6B64; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Adaptability</span>
+            <span style="background: rgba(78,205,196,0.13); color: #0F6B64; font-weight: 600; font-size: 13.5px; padding: 8px 15px; border-radius: 999px;">Creative Problem-Solving</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" data-screen-label="Contact" style="scroll-margin-top: 110px; padding: 110px 24px; position: relative; overflow: hidden;">
+    <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none;">
+      <div style="position: absolute; top: 10%; left: 14%; width: 40vw; height: 40vw; border-radius: 50%; background: radial-gradient(circle, rgba(109,75,255,0.14), rgba(109,75,255,0) 70%); filter: blur(50px);"></div>
+      <div style="position: absolute; bottom: 0%; right: 10%; width: 34vw; height: 34vw; border-radius: 50%; background: radial-gradient(circle, rgba(255,122,92,0.13), rgba(255,122,92,0) 70%); filter: blur(50px);"></div>
+    </div>
+    <div data-reveal="1" style="position: relative; max-width: 760px; margin: 0 auto; background: rgba(255,255,255,0.65); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.9); border-radius: 30px; padding: clamp(36px, 6vw, 64px); box-shadow: 0 34px 80px -36px rgba(28,26,46,0.25); display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center;">
+      <span style="font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6D4BFF;">Contact</span>
+      <h2 style="margin: 0; font-family: 'Sora', sans-serif; font-weight: 700; font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.02em; text-wrap: balance;">Let's build something human together</h2>
+      <p style="margin: 0; font-size: 16.5px; line-height: 1.65; color: rgba(28,26,46,0.7); max-width: 46ch;">Open to XR roles, collaborations, and client projects — especially in wellbeing and healthcare.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;">
+        <a href="mailto:jayprakash11126@gmail.com" data-magnet="1" style="text-decoration: none; background: #6D4BFF; color: #ffffff; font-weight: 600; font-size: 15.5px; padding: 15px 30px; border-radius: 999px; display: inline-block; box-shadow: 0 16px 34px -14px rgba(109,75,255,0.65);">jayprakash11126@gmail.com</a>
+        <a href="cv.pdf" download="Jay-Prakash-Chakara-CV.pdf" title="Add cv.pdf to the project to activate this download" data-magnet="1" style="text-decoration: none; background: #1C1A2E; color: #FAF9F6; font-weight: 600; font-size: 15.5px; padding: 15px 30px; border-radius: 999px; display: inline-block;">Download CV</a>
+        <span title="Placeholder — replace with your LinkedIn profile URL" style="border: 1.5px dashed rgba(109,75,255,0.5); color: rgba(28,26,46,0.55); font-weight: 600; font-size: 15px; padding: 14px 26px; border-radius: 999px; display: inline-block; background: rgba(109,75,255,0.04);">Add LinkedIn URL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer data-screen-label="Footer" style="padding: 36px 24px 44px; text-align: center;">
+    <p style="margin: 0; font-size: 14px; color: rgba(28,26,46,0.55); line-height: 1.7;">© 2026 Jay Prakash Chakara · Coventry, UK · MA Virtual and Augmented Reality, Coventry University</p>
+  </footer>
+
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;motion&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;options&quot;: [&quot;immersive&quot;, &quot;gentle&quot;, &quot;off&quot;], &quot;default&quot;: &quot;immersive&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Motion&quot; },
+  &quot;roleCycle&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Motion&quot; },
+  &quot;particles&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Ambience&quot; }
+}">
+class Component extends DCLogic {
+  state = {
+    roleIndex: 0,
+    roleVisible: true,
+    menuOpen: false,
+    isMobile: false,
+    videos: [null, null, null, null],
+    deckIdx: 0
+  };
+
+  ROLES = [
+    'XR / AR-VR Developer',
+    'Emotional XR Designer',
+    'Healthcare XR Specialist',
+    'Immersive Storytelling Designer',
+    'Spatial Computing Developer'
+  ];
+
+  componentDidMount() {
+    this.cleanups = [];
+    this.reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const motion = this.props.motion ?? 'immersive';
+    this.amp = this.reduced || motion === 'off' ? 0 : (motion === 'gentle' ? 0.45 : 1);
+
+    // responsive nav
+    const mq = window.matchMedia('(max-width: 900px)');
+    const onMq = () => this.setState({ isMobile: mq.matches });
+    onMq();
+    mq.addEventListener('change', onMq);
+    this.cleanups.push(() => mq.removeEventListener('change', onMq));
+
+    // persisted videos
+    try {
+      const v = JSON.parse(localStorage.getItem('jp-portfolio-videos') || 'null');
+      if (Array.isArray(v) && v.length === 4) this.setState({ videos: v });
+    } catch (e) {}
+
+    // cycling role
+    if ((this.props.roleCycle ?? true) && this.amp > 0) {
+      this.roleTimer = setInterval(() => {
+        this.setState({ roleVisible: false });
+        setTimeout(() => this.setState(s => ({ roleIndex: (s.roleIndex + 1) % this.ROLES.length, roleVisible: true })), 340);
+      }, 3400);
+      this.cleanups.push(() => clearInterval(this.roleTimer));
+    }
+
+    this.setupReveals();
+    if (this.amp > 0) this.setupMotion();
+  }
+
+  componentWillUnmount() {
+    (this.cleanups || []).forEach(fn => fn());
+  }
+
+  setupReveals() {
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    if (this.amp === 0) return;
+    const pending = new Set(els.filter(el => el.getBoundingClientRect().top > window.innerHeight * 0.85));
+    pending.forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(38px) rotateX(4deg)';
+      el.style.transition = 'opacity 0.75s ease, transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1)';
+      el.style.willChange = 'opacity, transform';
+    });
+    const reveal = el => {
+      if (!pending.has(el)) return;
+      pending.delete(el);
+      el.style.opacity = '1';
+      el.style.transform = 'translateY(0) rotateX(0)';
+      setTimeout(() => { el.style.willChange = 'auto'; }, 900);
+      if (io) io.unobserve(el);
+    };
+    let io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) reveal(en.target); });
+      }, { threshold: 0.12 });
+      pending.forEach(el => io.observe(el));
+      this.cleanups.push(() => io.disconnect());
+    }
+    // rect-based fallback: IO delivery can be suspended in some embeds
+    const check = () => {
+      pending.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.9 && r.bottom > 0) reveal(el);
+      });
+    };
+    const onScroll = () => check();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const poll = setInterval(() => { check(); if (!pending.size) clearInterval(poll); }, 600);
+    // absolute safety net: nothing stays hidden past 5s of being near the viewport
+    const failsafe = setTimeout(() => {
+      pending.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.1) reveal(el);
+      });
+    }, 5000);
+    this.cleanups.push(() => { window.removeEventListener('scroll', onScroll); clearInterval(poll); clearTimeout(failsafe); });
+  }
+
+  setupMotion() {
+    const amp = this.amp;
+
+    // hero cursor parallax (damped rAF loop)
+    const heroObj = document.querySelector('[data-hero-obj]');
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    const onMove = e => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = (e.clientY / window.innerHeight) * 2 - 1;
+      tx = ny * -9 * amp;
+      ty = nx * 11 * amp;
+    };
+    document.addEventListener('pointermove', onMove, { passive: true });
+    const drifters = Array.from(document.querySelectorAll('[data-drift]'));
+    const loop = () => {
+      cx += (tx - cx) * 0.055;
+      cy += (ty - cy) * 0.055;
+      if (heroObj) heroObj.style.transform = 'rotateX(' + cx.toFixed(3) + 'deg) rotateY(' + cy.toFixed(3) + 'deg)';
+      const sy = window.scrollY;
+      drifters.forEach(el => {
+        const f = parseFloat(el.getAttribute('data-drift')) || 0.1;
+        el.style.marginTop = (-sy * f * amp).toFixed(1) + 'px';
+      });
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+    this.cleanups.push(() => { document.removeEventListener('pointermove', onMove); cancelAnimationFrame(raf); });
+
+    // 3D tilt cards
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      const move = e => {
+        const r = card.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'perspective(1000px) rotateX(' + (py * -5 * amp).toFixed(2) + 'deg) rotateY(' + (px * 7 * amp).toFixed(2) + 'deg) translateY(-5px)';
+      };
+      const leave = () => { card.style.transform = ''; };
+      card.addEventListener('pointermove', move, { passive: true });
+      card.addEventListener('pointerleave', leave);
+      this.cleanups.push(() => { card.removeEventListener('pointermove', move); card.removeEventListener('pointerleave', leave); });
+    });
+
+    // magnetic buttons
+    document.querySelectorAll('[data-magnet]').forEach(btn => {
+      const move = e => {
+        const r = btn.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        btn.style.transition = 'transform 0.12s ease-out';
+        btn.style.transform = 'translate(' + (px * 7 * amp).toFixed(1) + 'px, ' + (py * 6 * amp).toFixed(1) + 'px) scale(1.03)';
+      };
+      const leave = () => {
+        btn.style.transition = 'transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1)';
+        btn.style.transform = '';
+      };
+      btn.addEventListener('pointermove', move, { passive: true });
+      btn.addEventListener('pointerleave', leave);
+      this.cleanups.push(() => { btn.removeEventListener('pointermove', move); btn.removeEventListener('pointerleave', leave); });
+    });
+  }
+
+  parseVideo(url) {
+    url = url.trim();
+    let m;
+    if ((m = url.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/))) {
+      return { src: 'https://www.youtube.com/embed/' + m[1], isFile: false };
+    }
+    if ((m = url.match(/vimeo\.com\/(\d+)/))) {
+      return { src: 'https://player.vimeo.com/video/' + m[1], isFile: false };
+    }
+    if (/\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(url)) return { src: url, isFile: true };
+    return { src: url, isFile: false };
+  }
+
+  setVideo(i, entry) {
+    this.setState(s => {
+      const videos = s.videos.slice();
+      videos[i] = entry;
+      try { localStorage.setItem('jp-portfolio-videos', JSON.stringify(videos)); } catch (e) {}
+      return { videos };
+    });
+  }
+
+  renderVals() {
+    const s = this.state;
+    const labels = ['Main Showreel', 'Video 2', 'Video 3', 'Video 4'];
+    const videoSlots = s.videos.map((v, i) => ({
+      label: labels[i],
+      empty: !v,
+      filled: !!v,
+      isEmbed: !!v && !v.isFile,
+      isFile: !!v && v.isFile,
+      src: v ? v.src : '',
+      add: () => {
+        const url = window.prompt('Paste a YouTube, Vimeo, or direct MP4 video URL:');
+        if (url && url.trim()) this.setVideo(i, this.parseVideo(url));
+      },
+      clear: () => this.setVideo(i, null)
+    }));
+
+    const deckSlides = [0, 1, 2, 3].map(i => {
+      const off = i - s.deckIdx;
+      return {
+        id: 'ppt-slide-' + (i + 1),
+        placeholder: 'Slide ' + (i + 1) + ' of 4 — replace with your slide image',
+        style: {
+          position: 'absolute',
+          inset: '0',
+          transformStyle: 'preserve-3d',
+          transition: 'transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s ease',
+          opacity: off === 0 ? 1 : 0,
+          transform: off === 0 ? 'rotateY(0deg) translateX(0)' : (off < 0 ? 'rotateY(-65deg) translateX(-34%) scale(0.9)' : 'rotateY(65deg) translateX(34%) scale(0.9)'),
+          pointerEvents: off === 0 ? 'auto' : 'none'
+        }
+      };
+    });
+
+    return {
+      role: this.ROLES[s.roleIndex],
+      roleStyle: {
+        display: 'inline-block',
+        opacity: s.roleVisible ? 1 : 0,
+        transform: s.roleVisible ? 'translateY(0)' : 'translateY(10px)',
+        transition: 'opacity 0.32s ease, transform 0.32s ease'
+      },
+      desktop: !s.isMobile,
+      mobile: s.isMobile,
+      menuOpen: s.menuOpen,
+      menuOpenMobile: s.isMobile && s.menuOpen,
+      toggleMenu: () => this.setState(st => ({ menuOpen: !st.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      showParticles: this.props.particles ?? true,
+      videoSlots,
+      deckSlides,
+      deckN: s.deckIdx + 1,
+      deckPrev: () => this.setState(st => ({ deckIdx: (st.deckIdx + 3) % 4 })),
+      deckNext: () => this.setState(st => ({ deckIdx: (st.deckIdx + 1) % 4 }))
+    };
+  }
+}
+</script>
+</body>
+</html>

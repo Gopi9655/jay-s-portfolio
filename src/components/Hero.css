@@ -1,0 +1,196 @@
+.hero-visual-frame {
+  position: relative;
+  width: min(480px, 78vw);
+  aspect-ratio: 1 / 1;
+  perspective: 1300px;
+}
+
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+
+.hero-glow {
+  position: absolute;
+  top: 8%;
+  left: 10%;
+  width: 80%;
+  height: 68%;
+  background: radial-gradient(ellipse 60% 50% at 50% 42%, rgba(109, 75, 255, 0.2), rgba(109, 75, 255, 0) 68%);
+  filter: blur(18px);
+  animation: beamPulse 6s ease-in-out infinite;
+}
+
+.headset-group {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: headsetSway 9s ease-in-out infinite;
+}
+
+.headset-bridge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 158px;
+  height: 18px;
+  margin: -66px 0 0 -79px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #f4f2fa, #dad5ec);
+  border: 2px solid rgba(28, 26, 46, 0.32);
+  box-shadow: 0 8px 16px -6px rgba(28, 26, 46, 0.25);
+  transform: rotateX(24deg);
+  transform-origin: 50% 100%;
+}
+
+.headset-temple {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 30px;
+  height: 38px;
+  border: 2px solid rgba(28, 26, 46, 0.32);
+}
+
+.headset-temple-left {
+  margin: -19px 0 0 -145px;
+  border-radius: 8px 3px 3px 8px;
+  background: linear-gradient(135deg, #eeecf6, #d9d5ec);
+  box-shadow: -4px 8px 16px -6px rgba(28, 26, 46, 0.28);
+  transform: rotateY(-22deg) translateZ(-2px);
+  transform-origin: right center;
+}
+
+.headset-temple-right {
+  margin: -19px 0 0 115px;
+  border-radius: 3px 8px 8px 3px;
+  background: linear-gradient(225deg, #eeecf6, #d9d5ec);
+  box-shadow: 4px 8px 16px -6px rgba(28, 26, 46, 0.28);
+  transform: rotateY(22deg) translateZ(-2px);
+  transform-origin: left center;
+}
+
+.headset-visor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 230px;
+  height: 96px;
+  margin: -48px 0 0 -115px;
+  border-radius: 40px 40px 56px 56px;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 60% 100%, 50% 80%, 40% 100%, 0% 100%);
+  background: linear-gradient(150deg, #ffffff 0%, #f3f1fa 50%, #dcd7ee 100%);
+  border: 2.5px solid rgba(28, 26, 46, 0.34);
+  box-shadow:
+    -18px 14px 36px -8px rgba(109, 75, 255, 0.4),
+    0 32px 54px -20px rgba(28, 26, 46, 0.32),
+    inset -10px -10px 18px rgba(109, 75, 255, 0.14),
+    inset 6px 6px 12px rgba(255, 255, 255, 0.9);
+}
+
+.headset-visor-seam {
+  position: absolute;
+  top: 12%;
+  bottom: 22%;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: rgba(28, 26, 46, 0.22);
+  display: block;
+}
+
+.headset-visor-strip {
+  position: absolute;
+  top: 30%;
+  left: 8%;
+  right: 8%;
+  height: 26%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(109, 75, 255, 0.4), rgba(255, 122, 92, 0.32) 48%, rgba(78, 205, 196, 0.38) 100%);
+  filter: blur(2px);
+  display: block;
+}
+
+.headset-visor-sheen {
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 28%;
+  height: 20%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  filter: blur(5px);
+  transform: rotate(-20deg);
+  display: block;
+}
+
+.hero-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+
+.hero-panel-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.58);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hero-panel--indigo {
+  width: 100px;
+  height: 66px;
+  margin: -33px 0 0 -50px;
+  animation: panelDrift1 8.5s ease-in-out infinite;
+}
+.hero-panel--indigo .hero-panel-inner {
+  box-shadow: 0 20px 40px -18px rgba(109, 75, 255, 0.45), inset 0 0 22px rgba(109, 75, 255, 0.14);
+}
+
+.hero-panel--coral {
+  width: 92px;
+  height: 60px;
+  margin: -30px 0 0 -46px;
+  animation: panelDrift2 9.5s ease-in-out infinite;
+}
+.hero-panel--coral .hero-panel-inner {
+  border-radius: 15px;
+  box-shadow: 0 20px 40px -18px rgba(255, 122, 92, 0.42), inset 0 0 22px rgba(255, 122, 92, 0.14);
+}
+
+.hero-panel--mint {
+  width: 86px;
+  height: 58px;
+  margin: -29px 0 0 -43px;
+  animation: panelDrift3 7.5s ease-in-out infinite;
+}
+.hero-panel--mint .hero-panel-inner {
+  border-radius: 15px;
+  box-shadow: 0 20px 40px -18px rgba(78, 205, 196, 0.42), inset 0 0 22px rgba(78, 205, 196, 0.15);
+}
+
+.hero-particle {
+  position: absolute;
+  border-radius: 50%;
+  display: block;
+}
+
+.hero-ground-shadow {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -4%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(28, 26, 46, 0.14), rgba(28, 26, 46, 0) 70%);
+  filter: blur(6px);
+}
