@@ -1,0 +1,10 @@
+node_modules/
+dist/
+assets/
+.git/
+.claude/
+.env
+.env.local
+README.md
+RUN_ON_PROFESSOR_LAPTOP.md
+reference/
